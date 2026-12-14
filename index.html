@@ -347,7 +347,7 @@ img{max-width:100%}
       b.style.cssText='width:46px;height:46px;border-radius:50%;border:0;background:#A3420F;color:#fff;font-size:20px;cursor:pointer;box-shadow:0 4px 14px rgba(163,66,15,.35)';return b;};
     var prev=mk('Previous','\u2190'), next=mk('Next','\u2192');
     var count=document.createElement('span'); count.style.cssText='font:600 14px Inter,sans-serif;color:#5A2A0E;min-width:48px;text-align:center';
-    nav.appendChild(prev);nav.appendChild(count);nav.appendChild(next);
+    nav.appendChild(count);
     sc.parentNode.insertBefore(nav,sc.nextSibling);
     var idx=function(){var l=sc.scrollLeft,best=0,d=1e9;for(var i=0;i<n;i++){var x=Math.abs(items[i].offsetLeft-sc.offsetLeft-l);if(x<d){d=x;best=i;}}return best;};
     var go=function(i){i=(i+n)%n;sc.scrollTo({left:items[i].offsetLeft-sc.offsetLeft,behavior:'smooth'});};
