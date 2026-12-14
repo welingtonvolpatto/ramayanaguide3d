@@ -326,8 +326,9 @@ img{max-width:100%}
     var cached=JSON.parse(localStorage.getItem('r3d_cur')||'null');
     if(cached&&Date.now()-cached.t<864e5){apply(cached.c,cached.r);return;}
   }catch(e){}
-  fetch('https://ipapi.co/currency/').then(function(r){return r.text();}).then(function(cur){
-    cur=(cur||'').trim().toUpperCase();
+  var MAP={IN:'INR',US:'USD',GB:'GBP',CA:'CAD',AU:'AUD',NZ:'NZD',SG:'SGD',MY:'MYR',AE:'AED',SA:'SAR',QA:'QAR',KW:'KWD',OM:'OMR',BH:'BHD',NP:'NPR',LK:'LKR',BD:'BDT',PK:'PKR',ZA:'ZAR',KE:'KES',NG:'NGN',MU:'MUR',FJ:'FJD',TT:'TTD',GY:'GYD',SR:'SRD',JM:'JMD',BR:'BRL',MX:'MXN',AR:'ARS',CL:'CLP',CO:'COP',PE:'PEN',JP:'JPY',CN:'CNY',HK:'HKD',TW:'TWD',KR:'KRW',TH:'THB',ID:'IDR',PH:'PHP',VN:'VND',CH:'CHF',SE:'SEK',NO:'NOK',DK:'DKK',PL:'PLN',CZ:'CZK',HU:'HUF',RO:'RON',TR:'TRY',IL:'ILS',EG:'EGP',RU:'RUB',UA:'UAH',DE:'EUR',FR:'EUR',IT:'EUR',ES:'EUR',PT:'EUR',NL:'EUR',BE:'EUR',IE:'EUR',AT:'EUR',FI:'EUR',GR:'EUR',LU:'EUR',SK:'EUR',SI:'EUR',EE:'EUR',LV:'EUR',LT:'EUR',MT:'EUR',CY:'EUR',HR:'EUR'};
+  fetch('/api/geo').then(function(r){return r.json();}).then(function(g){
+    var cur=MAP[(g&&g.country||'').toUpperCase()]||'';
     if(!/^[A-Z]{3}$/.test(cur)||cur==='USD')return;
     return fetch('https://open.er-api.com/v6/latest/USD').then(function(r){return r.json();}).then(function(d){
       var rate=d&&d.rates&&d.rates[cur]; if(!rate)return;
