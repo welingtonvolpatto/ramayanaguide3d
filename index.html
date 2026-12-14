@@ -358,7 +358,7 @@ img{max-width:100%}
     var timer=null, stop=function(){clearInterval(timer);timer=null;};
     var atEnd=function(){return sc.scrollLeft+sc.clientWidth>=sc.scrollWidth-4;};
     if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
-      timer=setInterval(function(){ if(atEnd())go(0); else go(idx()+1); },4000);
+      timer=setInterval(function(){ if(atEnd())go(0); else go(idx()+1); },2500);
       ['pointerdown','touchstart','wheel'].forEach(function(e){sc.addEventListener(e,stop,{passive:true});});
     }
     upd();
