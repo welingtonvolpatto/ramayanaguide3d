@@ -97,21 +97,81 @@ img{max-width:100%}
 </section>
 
 <!-- 5. Method -->
-<section style="background: #A3420F; color: #F3E6E0; padding: 76px 20px">
-<div style="max-width: 1008px; margin: 0 auto; display: flex; flex-direction: column; gap: 28px; text-align: center">
-<span style="font-size: 13px; font-weight: 700; letter-spacing: 0.18em; color: #FFE2A8">✦ THE PLACE-FIRST METHOD</span>
+<section id="method" style="background: #A3420F; color: #FFFFFF; padding: 64px 20px">
+<style>
+#method .pf-wrap{max-width:900px;margin:0 auto;display:flex;flex-direction:column;gap:22px;text-align:center}
+#method .pf-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+#method .pf-tab{min-height:52px;border:1px solid rgba(255,226,168,.35);border-radius:12px;background:rgba(255,255,255,.1);color:#FFFFFF;font:600 15px Inter,sans-serif;cursor:pointer;padding:10px 8px;transition:background .3s,color .3s}
+#method .pf-tab span{opacity:.75;margin-right:6px}
+#method .pf-tab[aria-selected="true"]{background:#FFE2A8;color:#5A2A0E;border-color:#FFE2A8}
+#method .pf-tab:focus-visible{outline:3px solid #FFFFFF;outline-offset:2px}
+#method .pf-stage{position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden;box-shadow:0 18px 50px rgba(40,10,0,.45);background:#7A300A}
+#method .pf-stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .7s ease}
+#method .pf-stage img.on{opacity:1}
+#method .pf-text{min-height:96px;display:flex;flex-direction:column;gap:6px;align-items:center;transition:opacity .4s ease}
+#method .pf-text h3{margin:0;font-family:'Cormorant Garamond',serif;font-size:32px;line-height:1.1;color:#FFE2A8}
+#method .pf-text p{margin:0;max-width:560px;font-size:16px;color:#FFFFFF}
+#method .pf-dots{display:flex;justify-content:center;gap:8px}
+#method .pf-dot{width:42px;height:4px;border-radius:2px;background:rgba(255,255,255,.3);overflow:hidden}
+#method .pf-dot i{display:block;height:100%;width:0;background:#FFE2A8}
+#method .pf-dot.done i{width:100%}
+#method .pf-dot.run i{width:100%;transition:width 5s linear}
+#method .pf-note{margin:0;font-size:12px;color:rgba(255,255,255,.75)}
+@media (max-width:600px){#method .pf-tab{font-size:13px;padding:8px 4px}#method .pf-tab span{display:block;margin:0}#method .pf-text h3{font-size:26px}#method{padding:52px 16px !important}}
+@media (prefers-reduced-motion:reduce){#method .pf-stage img,#method .pf-text,#method .pf-tab{transition:none}#method .pf-dot.run i{transition:none}}
+</style>
+<div class="pf-wrap">
+<span style="font-size: 13px; font-weight: 700; letter-spacing: 0.18em; color: #FFE2A8">✦ THE PLACE-FIRST METHOD ✦</span>
 <h2 style="margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 700; font-size: 50px; line-height: 1.1; color: #FFFFFF">Start with the place. <i style="color: #FFE2A8">The story follows.</i></h2>
-<p style="margin: 0 auto; max-width: 640px; font-size: 16px">Every episode in Ramayana 3D™ follows the same three steps, so children from 6 years old can follow along, and adults finally understand it.</p>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; text-align: left">
-<div style="background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); border-radius: 16px; padding: 24px; display: flex; flex-direction: column; gap: 8px"><h3 style="margin: 0; font-family: 'Cormorant Garamond', serif; font-size: 26px; color: #FFE2A8">Where</h3><p style="margin: 0; font-size: 15px">A clear map with the route, the distance and the stages of the journey.</p></div>
-<div style="background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); border-radius: 16px; padding: 24px; display: flex; flex-direction: column; gap: 8px"><h3 style="margin: 0; font-family: 'Cormorant Garamond', serif; font-size: 26px; color: #FFE2A8">What it looked like</h3><p style="margin: 0; font-size: 15px">A 3D rebuild of the place as the tradition describes it: palace, forest, mountain or shore.</p></div>
-<div style="background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); border-radius: 16px; padding: 24px; display: flex; flex-direction: column; gap: 8px"><h3 style="margin: 0; font-family: 'Cormorant Garamond', serif; font-size: 26px; color: #FFE2A8">What happened here</h3><p style="margin: 0; font-size: 15px">One page, told simply, with the Kanda and chapter it comes from.</p></div>
+<p style="margin: -6px 0 0; font-size: 17px; color: #FFFFFF">Three simple steps to bring the sacred journey to life.</p>
+<div class="pf-tabs" role="tablist" aria-label="The place-first method">
+<button class="pf-tab" role="tab" id="pf-t0" aria-controls="pf-panel" aria-selected="true"><span>01.</span>Discover</button>
+<button class="pf-tab" role="tab" id="pf-t1" aria-controls="pf-panel" aria-selected="false"><span>02.</span>Visualize</button>
+<button class="pf-tab" role="tab" id="pf-t2" aria-controls="pf-panel" aria-selected="false"><span>03.</span>Understand</button>
 </div>
-<div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 8px">
-<span style="background: rgba(255,255,255,0.08); padding: 6px 14px; border-radius: 999px; font-size: 13px">Maps</span><span style="background: rgba(255,255,255,0.08); padding: 6px 14px; border-radius: 999px; font-size: 13px">Routes</span><span style="background: rgba(255,255,255,0.08); padding: 6px 14px; border-radius: 999px; font-size: 13px">3D rebuilds</span><span style="background: rgba(255,255,255,0.08); padding: 6px 14px; border-radius: 999px; font-size: 13px">Timeline</span><span style="background: rgba(255,255,255,0.08); padding: 6px 14px; border-radius: 999px; font-size: 13px">Character guide</span><span style="background: rgba(255,255,255,0.08); padding: 6px 14px; border-radius: 999px; font-size: 13px">Teaching pages</span>
+<div id="pf-panel" role="tabpanel" aria-labelledby="pf-t0" style="display: flex; flex-direction: column; gap: 18px">
+<div class="pf-stage">
+<img class="on" src="img/m1.webp" alt="Illustrated 3D map of southern India with Rama Setu leading across the sea to Lanka" width="1100" height="619">
+<img src="img/m2.webp" alt="Artistic reconstruction of the vanaras carrying stones to build Rama Setu across the ocean" width="1100" height="619" loading="lazy">
+<img src="img/m3.webp" alt="Rama, Sita, Lakshmana and Hanuman looking out over the route to Lanka" width="1100" height="619" loading="lazy">
 </div>
-<p style="margin: 0; font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 24px; color: #FFE2A8">Don't memorise scattered episodes: walk through them in order, from Ayodhya to Lanka.</p>
+<div class="pf-text" aria-live="polite"><h3 id="pf-h">Where is it?</h3><p id="pf-p">Locate Rama Setu between India and Sri Lanka and explore the geography of the sacred journey.</p></div>
+<div class="pf-dots" aria-hidden="true"><div class="pf-dot"><i></i></div><div class="pf-dot"><i></i></div><div class="pf-dot"><i></i></div></div>
 </div>
+<p class="pf-note">Example from the book: Rama Setu. Illustrations are artistic reconstructions inspired by the sacred narrative.</p>
+<p style="margin: 4px 0 0; font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 26px; color: #FFE2A8">One place. One story. A deeper understanding.</p>
+</div>
+<script>
+{
+  const sec=document.getElementById('method');
+  const tabs=[...sec.querySelectorAll('.pf-tab')], imgs=[...sec.querySelectorAll('.pf-stage img')], dots=[...sec.querySelectorAll('.pf-dot')];
+  const txt=sec.querySelector('.pf-text'), h=document.getElementById('pf-h'), p=document.getElementById('pf-p'), panel=document.getElementById('pf-panel');
+  const steps=[['Where is it?','Locate Rama Setu between India and Sri Lanka and explore the geography of the sacred journey.'],['What did it look like?','Explore a detailed artistic reconstruction inspired by the sacred narrative.'],['What happened here?','Discover the story of the legendary crossing and its spiritual significance.']];
+  const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let cur=0, timer=null, visible=false, manual=false;
+  const show=(i,auto)=>{
+    cur=i;
+    tabs.forEach((t,k)=>{t.setAttribute('aria-selected',k===i?'true':'false');t.tabIndex=k===i?0:-1;});
+    panel.setAttribute('aria-labelledby','pf-t'+i);
+    imgs.forEach((im,k)=>im.classList.toggle('on',k===i));
+    txt.style.opacity=0;
+    setTimeout(()=>{h.textContent=steps[i][0];p.textContent=steps[i][1];txt.style.opacity=1;},reduce?0:200);
+    dots.forEach((d,k)=>{d.classList.remove('run');d.classList.toggle('done',k<i||(k===i&&!auto));});
+    if(auto&&!reduce){const d=dots[i];d.classList.remove('done');void d.offsetWidth;d.classList.add('run');}
+  };
+  const stop=()=>{clearInterval(timer);timer=null;};
+  const start=()=>{if(manual||reduce||timer)return;show(cur,true);timer=setInterval(()=>show((cur+1)%3,true),5000);};
+  tabs.forEach((t,k)=>{
+    t.addEventListener('click',()=>{manual=true;stop();show(k,false);});
+    t.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();const n=(k+(e.key==='ArrowRight'?1:2))%3;manual=true;stop();show(n,false);tabs[n].focus();}});
+  });
+  if('IntersectionObserver' in window){
+    const io=new IntersectionObserver(es=>{visible=es[0].isIntersecting;visible?start():stop();},{threshold:.35});
+    io.observe(sec);
+  }
+  show(0,false);
+}
+</script>
 </section>
 
 <!-- 6. Made with care -->
