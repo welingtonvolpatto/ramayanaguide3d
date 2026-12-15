@@ -46,6 +46,34 @@ h1,h2,h3{text-wrap:balance}
  h3{line-height:1.25}
 }
 </style>
+<style>
+/* desktop readability + 2x2 grid */
+.mw{grid-template-columns:1fr !important}
+@media (min-width:700px){.mw{grid-template-columns:repeat(2,1fr) !important;gap:20px !important;max-width:1008px;margin-left:auto;margin-right:auto}}
+@media (min-width:1024px){
+ [style*="font-size: 12px"]{font-size:14px !important}
+ [style*="font-size: 13px"]{font-size:15px !important}
+ [style*="font-size: 14px"]{font-size:16px !important}
+ [style*="font-size: 15px"]{font-size:17px !important}
+ [style*="font-size: 16px"]{font-size:18px !important}
+ [style*="font-size: 17px"]{font-size:19px !important}
+ [style*="font-size: 18px"]{font-size:20px !important}
+ [style*="Cormorant"][style*="font-size: 24px"]{font-size:30px !important}
+ [style*="Cormorant"][style*="font-size: 26px"]{font-size:32px !important}
+ [style*="Cormorant"][style*="font-size: 32px"]{font-size:38px !important}
+ [style*="max-width: 720px"]{max-width:860px !important}
+ [style*="max-width: 680px"]{max-width:800px !important}
+ [style*="max-width: 640px"]{max-width:760px !important}
+ summary{font-size:18px !important}
+ .mw>div{padding:28px !important}
+ .mw h3{font-size:20px !important}
+ #method .pf-text p{font-size:20px !important;max-width:720px !important}
+ #method .pf-text{min-height:130px !important}
+ #method .pf-text h3{font-size:38px !important}
+ #method .pf-tab{font-size:18px !important}
+ #method .pf-note{font-size:15px !important}
+}
+</style>
 </head>
 <body>
 <div style="font-family: Inter, system-ui, sans-serif; color: #2A2620; background: #F6EFE0; line-height: 1.55">
@@ -202,7 +230,7 @@ h1,h2,h3{text-wrap:balance}
 <section style="background: #F6EFE0; padding: 72px 20px">
 <div style="max-width: 1008px; margin: 0 auto; display: flex; flex-direction: column; gap: 28px">
 <h2 style="margin: 0; text-align: center; font-family: 'Cormorant Garamond', serif; font-weight: 700; font-size: 50px; line-height: 1.1; color: #5A2A0E">Made with the care <i style="color: #B5562E">the Ramayana deserves.</i></h2>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px">
+<div class="mw" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px">
 <div style="background: #FFFFFF; border-radius: 14px; padding: 22px; display: flex; flex-direction: column; gap: 6px"><h3 style="margin: 0; font-size: 16px; color: #5A2A0E">✦ Respectful iconography</h3><p style="margin: 0; font-size: 14px; color: #4A4436">Rama, Sita, Lakshmana and Hanuman are shown with their traditional colours, gestures and attributes, reviewed with care.</p></div>
 <div style="background: #FFFFFF; border-radius: 14px; padding: 22px; display: flex; flex-direction: column; gap: 6px"><h3 style="margin: 0; font-size: 16px; color: #5A2A0E">✦ Every episode has a reference</h3><p style="margin: 0; font-size: 14px; color: #4A4436">Based on Valmiki's Ramayana, with the Kanda and chapter of each episode. Where regional versions differ, we say so.</p></div>
 <div style="background: #FFFFFF; border-radius: 14px; padding: 22px; display: flex; flex-direction: column; gap: 6px"><h3 style="margin: 0; font-size: 16px; color: #5A2A0E">✦ For every Hindu home</h3><p style="margin: 0; font-size: 14px; color: #4A4436">Focused on the epic itself, from the birth of Rama to his return to Ayodhya. No sectarian debates.</p></div>
