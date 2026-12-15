@@ -74,6 +74,60 @@ h1,h2,h3{text-wrap:balance}
  #method .pf-note{font-size:15px !important}
 }
 </style>
+<style>
+/* 7 portals */
+#portals{background:#2B1408;background-image:radial-gradient(ellipse at 50% 0,rgba(224,181,79,.12),transparent 60%);padding:76px 20px 84px;color:#F6EFE0;font-family:Inter,system-ui,sans-serif}
+#portals .pt-wrap{max-width:980px;margin:0 auto}
+#portals .pt-head{text-align:center;display:flex;flex-direction:column;gap:10px;margin-bottom:38px}
+#portals .pt-eyebrow{font-size:13px;font-weight:700;letter-spacing:.2em;color:#E0B54F}
+#portals h2{margin:0;font-family:'Cormorant Garamond',serif;font-weight:700;font-size:50px;line-height:1.08;color:#fff}
+#portals h2 i{color:#FFE2A8}
+#portals .pt-head p{margin:0;font-size:18px;color:#E9DDBF}
+#portals .pt-list{list-style:none;margin:0;padding:0;position:relative;display:flex;flex-direction:column;gap:14px;--n:56px}
+#portals .pt-list::before,#portals .pt-list::after{content:"";position:absolute;left:calc(var(--n)/2 - 1px);width:2px;top:40px;border-radius:2px;pointer-events:none}
+#portals .pt-list::before{bottom:var(--b,0px);background:linear-gradient(#E0B54F55,#E0B54F33)}
+#portals .pt-list::after{height:var(--p,0px);background:linear-gradient(#FFE2A8,#E0B54F);box-shadow:0 0 10px rgba(255,226,168,.55);transition:height .5s ease;z-index:1}
+#portals .pt{position:relative;display:grid;grid-template-columns:var(--n) 1fr;column-gap:14px;align-items:start}
+#portals .pt-node{grid-column:1;position:relative;z-index:2;margin-top:18px;width:44px;height:44px;margin-left:calc((var(--n) - 44px)/2);border-radius:50%;display:flex;align-items:center;justify-content:center;background:#1E0E05;border:2px solid #C9A14A;color:#E0B54F;font:700 22px 'Cormorant Garamond',serif;font-variant-numeric:lining-nums;transition:background .35s,color .35s,box-shadow .35s,transform .35s}
+#portals .pt.open .pt-node{background:linear-gradient(#FFE2A8,#E0B54F);color:#2B1408;border-color:#FFE2A8;box-shadow:0 0 0 5px rgba(224,181,79,.16),0 0 22px rgba(255,226,168,.4)}
+#portals .pt-card{grid-column:2;border:1px solid rgba(224,181,79,.28);border-radius:18px;background:rgba(255,226,168,.04);transition:border-color .35s,background .35s,box-shadow .35s}
+#portals .pt-card:hover{border-color:rgba(224,181,79,.5)}
+#portals .pt.open .pt-card{border-color:rgba(255,226,168,.6);background:rgba(255,226,168,.08);box-shadow:0 0 30px rgba(224,181,79,.16)}
+#portals .pt-h{margin:0;font-size:inherit;line-height:inherit}
+#portals .pt-btn{all:unset;box-sizing:border-box;width:100%;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 22px;cursor:pointer;border-radius:18px;-webkit-tap-highlight-color:transparent}
+#portals .pt-btn:focus-visible{outline:3px solid #FFE2A8;outline-offset:2px}
+#portals .pt-ttl{display:flex;flex-direction:column;gap:2px;min-width:0}
+#portals .pt-ttl small{font-size:12px;font-weight:700;letter-spacing:.18em;color:#E0B54F}
+#portals .pt-ttl b{font:700 30px/1.1 'Cormorant Garamond',serif;color:#F6EFE0;transition:color .3s}
+#portals .pt.open .pt-ttl b{color:#FFE2A8}
+#portals .pt-ttl i{font:italic 600 20px/1.25 'Cormorant Garamond',serif;color:#D9C28A}
+#portals .pt-chev{flex:0 0 auto;width:12px;height:12px;border-right:2px solid #E0B54F;border-bottom:2px solid #E0B54F;transform:rotate(45deg) translateY(-3px);transition:transform .35s}
+#portals .pt.open .pt-chev{transform:rotate(-135deg) translateY(-3px)}
+#portals .pt-panel{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .45s ease,visibility 0s .45s}
+#portals .pt.open .pt-panel{grid-template-rows:1fr;visibility:visible;transition:grid-template-rows .45s ease,visibility 0s}
+#portals .pt-clip{overflow:hidden;min-height:0}
+#portals .pt-body{display:grid;grid-template-columns:1.25fr 1fr;gap:26px;align-items:center;padding:4px 22px 24px;opacity:0;transform:translateY(8px);transition:opacity .45s ease .1s,transform .45s ease .1s}
+#portals .pt.open .pt-body{opacity:1;transform:none}
+#portals .pt-body img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:12px;border:1px solid rgba(255,226,168,.35);box-shadow:0 12px 30px rgba(0,0,0,.4);background:#3a1d0c}
+#portals .pt-body p{margin:0;font-size:20px;line-height:1.6;color:#F1E4C8}
+#portals .pt-perks{list-style:none;margin:38px 0 0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:10px 30px;font-size:15px;font-weight:500;color:#E9DDBF}
+#portals .pt-perks li::before{content:"✓";color:#E0B54F;font-weight:700;margin-right:8px}
+@media (max-width:760px){
+ #portals{padding:56px 16px 64px}
+ #portals h2{font-size:34px}
+ #portals .pt-head p{font-size:16px}
+ #portals .pt-list{--n:40px;gap:10px}
+ #portals .pt{column-gap:10px}
+ #portals .pt-node{width:34px;height:34px;margin-left:3px;margin-top:20px;font-size:18px}
+ #portals .pt-btn{padding:16px 16px}
+ #portals .pt-ttl b{font-size:25px}
+ #portals .pt-ttl i{font-size:17px}
+ #portals .pt-body{grid-template-columns:1fr;gap:14px;padding:2px 16px 18px}
+ #portals .pt-body p{font-size:16px}
+ #portals .pt-perks{font-size:14px;gap:8px 18px;margin-top:30px}
+}
+@media (prefers-reduced-motion:reduce){#portals *{transition:none !important}}
+</style>
 </head>
 <body>
 <div style="font-family: Inter, system-ui, sans-serif; color: #2A2620; background: #F6EFE0; line-height: 1.55">
@@ -239,54 +293,66 @@ h1,h2,h3{text-wrap:balance}
 </div>
 </section>
 
-<!-- 7. Contents -->
-<section style="background: #EDE3CB; padding: 72px 20px">
-<div style="max-width: 1008px; margin: 0 auto; display: flex; flex-direction: column; gap: 24px">
-<div style="text-align: center; display: flex; flex-direction: column; gap: 8px">
-<span style="font-size: 13px; font-weight: 700; letter-spacing: 0.18em; color: #B5562E">EVERYTHING INCLUDED</span>
-<h2 style="margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 700; font-size: 50px; line-height: 1.1; color: #5A2A0E">What you get inside <i style="color: #B5562E">Ramayana 3D™</i></h2>
+<!-- 7. Contents: the seven portals -->
+<section id="portals" aria-labelledby="portals-h">
+<div class="pt-wrap">
+<div class="pt-head">
+<span class="pt-eyebrow">✦ EVERYTHING INCLUDED ✦</span>
+<h2 id="portals-h">Seven sacred portals. <i>One epic journey.</i></h2>
+<p>Open each book to see what waits inside Ramayana 3D™.</p>
 </div>
-<div style="display: flex; flex-direction: column; gap: 10px">
-
-<div style="background: #FFFFFF; border-left: 4px solid #C9A14A; border-radius: 12px; padding: 16px 18px; display: flex; gap: 16px; align-items: flex-start">
-<span style="flex: 0 0 30px; height: 30px; border-radius: 6px; background: #2B1408; color: #FFFFFF; font-weight: 700; font-size: 14px; display: flex; align-items: center; justify-content: center">1</span>
-<div style="display: flex; flex-direction: column; gap: 2px"><b style="font-size: 16px">Bala Kanda</b><span style="font-size: 14px; color: #5C5446">The birth and youth of Rama, his training with Vishwamitra and his marriage to Sita in Mithila.</span></div>
+<ol class="pt-list" id="pt-list">
+<li class="pt open">
+<span class="pt-node" aria-hidden="true">1</span>
+<div class="pt-card">
+<h3 class="pt-h"><button type="button" class="pt-btn" id="pt-b0" aria-expanded="true" aria-controls="pt-p0"><span class="pt-ttl"><small>BOOK 01</small><b>Bala Kanda</b><i>The Beginning</i></span><span class="pt-chev" aria-hidden="true"></span></button></h3>
+<div class="pt-panel" id="pt-p0" role="region" aria-labelledby="pt-b0"><div class="pt-clip"><div class="pt-body"><img src="img/k1.webp" alt="Rama, Sita, Lakshmana and Hanuman together" loading="lazy" decoding="async" style="object-position:50% 18%"><p>The birth, early life, and youth of Lord Rama, including his formation, virtues, and marriage to Sita.</p></div></div></div>
 </div>
-
-<div style="background: #FFFFFF; border-left: 4px solid #B5562E; border-radius: 12px; padding: 16px 18px; display: flex; gap: 16px; align-items: flex-start">
-<span style="flex: 0 0 30px; height: 30px; border-radius: 6px; background: #2B1408; color: #FFFFFF; font-weight: 700; font-size: 14px; display: flex; align-items: center; justify-content: center">2</span>
-<div style="display: flex; flex-direction: column; gap: 2px"><b style="font-size: 16px">Ayodhya Kanda</b><span style="font-size: 14px; color: #5C5446">The royal capital, the promise of King Dasharatha and the start of the fourteen-year exile.</span></div>
+</li>
+<li class="pt">
+<span class="pt-node" aria-hidden="true">2</span>
+<div class="pt-card">
+<h3 class="pt-h"><button type="button" class="pt-btn" id="pt-b1" aria-expanded="false" aria-controls="pt-p1"><span class="pt-ttl"><small>BOOK 02</small><b>Ayodhya Kanda</b><i>The Royal Kingdom</i></span><span class="pt-chev" aria-hidden="true"></span></button></h3>
+<div class="pt-panel" id="pt-p1" role="region" aria-labelledby="pt-b1"><div class="pt-clip"><div class="pt-body"><img src="img/k2.webp" alt="Artistic reconstruction of the royal capital of Ayodhya" loading="lazy" decoding="async" style="object-position:50% 50%"><p>Explore the royal capital of Ayodhya, the promise of King Dasharatha, and the beginning of Rama’s exile.</p></div></div></div>
 </div>
-
-<div style="background: #FFFFFF; border-left: 4px solid #A3420F; border-radius: 12px; padding: 16px 18px; display: flex; gap: 16px; align-items: flex-start">
-<span style="flex: 0 0 30px; height: 30px; border-radius: 6px; background: #2B1408; color: #FFFFFF; font-weight: 700; font-size: 14px; display: flex; align-items: center; justify-content: center">3</span>
-<div style="display: flex; flex-direction: column; gap: 2px"><b style="font-size: 16px">Aranya Kanda</b><span style="font-size: 14px; color: #5C5446">Chitrakoot, Panchavati and the forest life, the golden deer and the abduction of Sita.</span></div>
+</li>
+<li class="pt">
+<span class="pt-node" aria-hidden="true">3</span>
+<div class="pt-card">
+<h3 class="pt-h"><button type="button" class="pt-btn" id="pt-b2" aria-expanded="false" aria-controls="pt-p2"><span class="pt-ttl"><small>BOOK 03</small><b>Aranya Kanda</b><i>The Sacred Forests</i></span><span class="pt-chev" aria-hidden="true"></span></button></h3>
+<div class="pt-panel" id="pt-p2" role="region" aria-labelledby="pt-b2"><div class="pt-clip"><div class="pt-body"><img src="img/k3.webp" alt="Rama, Sita and Lakshmana at their forest hermitage in Panchavati" loading="lazy" decoding="async" style="object-position:50% 50%"><p>Follow Rama’s life in the forest, the sacred landscapes of Panchavati, and the events leading to Sita’s abduction.</p></div></div></div>
 </div>
-
-<div style="background: #FFFFFF; border-left: 4px solid #C9A14A; border-radius: 12px; padding: 16px 18px; display: flex; gap: 16px; align-items: flex-start">
-<span style="flex: 0 0 30px; height: 30px; border-radius: 6px; background: #2B1408; color: #FFFFFF; font-weight: 700; font-size: 14px; display: flex; align-items: center; justify-content: center">4</span>
-<div style="display: flex; flex-direction: column; gap: 2px"><b style="font-size: 16px">Kishkindha Kanda</b><span style="font-size: 14px; color: #5C5446">The kingdom of the vanaras, the alliance with Sugriva and the first meeting with Hanuman.</span></div>
+</li>
+<li class="pt">
+<span class="pt-node" aria-hidden="true">4</span>
+<div class="pt-card">
+<h3 class="pt-h"><button type="button" class="pt-btn" id="pt-b3" aria-expanded="false" aria-controls="pt-p3"><span class="pt-ttl"><small>BOOK 04</small><b>Kishkindha Kanda</b><i>The Sacred Alliance</i></span><span class="pt-chev" aria-hidden="true"></span></button></h3>
+<div class="pt-panel" id="pt-p3" role="region" aria-labelledby="pt-b3"><div class="pt-clip"><div class="pt-body"><img src="img/k4.webp" alt="The rocky kingdom of Kishkindha and the meeting with Hanuman" loading="lazy" decoding="async" style="object-position:50% 30%"><p>Discover the rocky kingdom of Kishkindha and the alliance with Hanuman and Sugriva.</p></div></div></div>
 </div>
-
-<div style="background: #FFFFFF; border-left: 4px solid #B5562E; border-radius: 12px; padding: 16px 18px; display: flex; gap: 16px; align-items: flex-start">
-<span style="flex: 0 0 30px; height: 30px; border-radius: 6px; background: #2B1408; color: #FFFFFF; font-weight: 700; font-size: 14px; display: flex; align-items: center; justify-content: center">5</span>
-<div style="display: flex; flex-direction: column; gap: 2px"><b style="font-size: 16px">Sundara Kanda</b><span style="font-size: 14px; color: #5C5446">Hanuman’s leap across the sea, Sita in the Ashoka grove and the burning of Lanka.</span></div>
+</li>
+<li class="pt">
+<span class="pt-node" aria-hidden="true">5</span>
+<div class="pt-card">
+<h3 class="pt-h"><button type="button" class="pt-btn" id="pt-b4" aria-expanded="false" aria-controls="pt-p4"><span class="pt-ttl"><small>BOOK 05</small><b>Sundara Kanda</b><i>Across the Ocean</i></span><span class="pt-chev" aria-hidden="true"></span></button></h3>
+<div class="pt-panel" id="pt-p4" role="region" aria-labelledby="pt-b4"><div class="pt-clip"><div class="pt-body"><img src="img/k5.webp" alt="Hanuman leaping across the ocean toward Lanka" loading="lazy" decoding="async" style="object-position:50% 50%"><p>Witness Hanuman’s extraordinary journey across the ocean as he searches for Sita in Lanka.</p></div></div></div>
 </div>
-
-<div style="background: #FFFFFF; border-left: 4px solid #A3420F; border-radius: 12px; padding: 16px 18px; display: flex; gap: 16px; align-items: flex-start">
-<span style="flex: 0 0 30px; height: 30px; border-radius: 6px; background: #2B1408; color: #FFFFFF; font-weight: 700; font-size: 14px; display: flex; align-items: center; justify-content: center">6</span>
-<div style="display: flex; flex-direction: column; gap: 2px"><b style="font-size: 16px">Yuddha Kanda</b><span style="font-size: 14px; color: #5C5446">The bridge from Rameswaram, the battle with Ravana and the return to Ayodhya.</span></div>
+</li>
+<li class="pt">
+<span class="pt-node" aria-hidden="true">6</span>
+<div class="pt-card">
+<h3 class="pt-h"><button type="button" class="pt-btn" id="pt-b5" aria-expanded="false" aria-controls="pt-p5"><span class="pt-ttl"><small>BOOK 06</small><b>Yuddha Kanda</b><i>The Battle of Lanka</i></span><span class="pt-chev" aria-hidden="true"></span></button></h3>
+<div class="pt-panel" id="pt-p5" role="region" aria-labelledby="pt-b5"><div class="pt-clip"><div class="pt-body"><img src="img/k6.webp" alt="Rama facing Ravana before the fortress of Lanka" loading="lazy" decoding="async" style="object-position:50% 40%"><p>Explore Rama Setu, the final battle against Ravana, and the rescue of Sita.</p></div></div></div>
 </div>
-
-<div style="background: #FFFFFF; border-left: 4px solid #C9A14A; border-radius: 12px; padding: 16px 18px; display: flex; gap: 16px; align-items: flex-start">
-<span style="flex: 0 0 30px; height: 30px; border-radius: 6px; background: #2B1408; color: #FFFFFF; font-weight: 700; font-size: 14px; display: flex; align-items: center; justify-content: center">7</span>
-<div style="display: flex; flex-direction: column; gap: 2px"><b style="font-size: 16px">Uttara Kanda</b><span style="font-size: 14px; color: #5C5446">The later episodes after the return, and how different traditions tell them.</span></div>
+</li>
+<li class="pt">
+<span class="pt-node" aria-hidden="true">7</span>
+<div class="pt-card">
+<h3 class="pt-h"><button type="button" class="pt-btn" id="pt-b6" aria-expanded="false" aria-controls="pt-p6"><span class="pt-ttl"><small>BOOK 07</small><b>Uttara Kanda</b><i>The Enduring Legacy</i></span><span class="pt-chev" aria-hidden="true"></span></button></h3>
+<div class="pt-panel" id="pt-p6" role="region" aria-labelledby="pt-b6"><div class="pt-clip"><div class="pt-body"><img src="img/k7.webp" alt="Rama’s return to Ayodhya in a royal procession" loading="lazy" decoding="async" style="object-position:40% 45%"><p>Discover the later episodes of Rama’s story and the lasting spiritual legacy of the Ramayana.</p></div></div></div>
 </div>
-
-</div>
-<div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 28px; font-size: 14px; font-weight: 500">
-<span>✅ PDF · instant access</span><span>✅ Phone, tablet, computer or TV</span><span>✅ Print what you need</span><span>✅ Lifetime access</span>
-</div>
+</li>
+</ol>
+<ul class="pt-perks"><li>PDF · instant access</li><li>Phone, tablet, computer or TV</li><li>Print what you need</li><li>Lifetime access</li></ul>
 </div>
 </section>
 
@@ -474,6 +540,39 @@ h1,h2,h3{text-wrap:balance}
     }
     upd();
   });
+})();
+</script>
+<script>
+(function(){
+  var list=document.getElementById('pt-list'); if(!list) return;
+  var items=[].slice.call(list.querySelectorAll('.pt'));
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function mark(){
+    var open=list.querySelector('.pt.open'); if(!open){list.style.setProperty('--p','0px');return;}
+    var n=open.querySelector('.pt-node'), lr=list.getBoundingClientRect(), nr=n.getBoundingClientRect();
+    list.style.setProperty('--p',Math.max(0,(nr.top-lr.top)+nr.height/2-40)+'px');
+    var last=items[items.length-1],nn=last.querySelector('.pt-node').getBoundingClientRect();list.style.setProperty('--b',Math.max(0,lr.bottom-(nn.top+nn.height/2))+'px');
+  }
+  function setOpen(it,on){
+    it.classList.toggle('open',on);
+    it.querySelector('.pt-btn').setAttribute('aria-expanded',on?'true':'false');
+  }
+  items.forEach(function(it){
+    it.querySelector('.pt-btn').addEventListener('click',function(){
+      var was=it.classList.contains('open');
+      items.forEach(function(o){setOpen(o,false)});
+      setOpen(it,!was);
+      setTimeout(function(){
+        mark();
+        var r=it.getBoundingClientRect();
+        if(!was&&r.top<8){window.scrollBy({top:r.top-16,behavior:reduce?'auto':'smooth'});}
+      },470);
+      mark();
+    });
+  });
+  window.addEventListener('resize',mark);
+  window.addEventListener('load',mark);
+  mark();
 })();
 </script>
 </body>
