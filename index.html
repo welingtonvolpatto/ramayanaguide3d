@@ -22,12 +22,36 @@ details[open] .pm{transform:rotate(45deg)}
 img{max-width:100%}
 @media (max-width: 640px){h1{font-size:44px !important} h2{font-size:34px !important}}
 </style>
+
+<style>
+/* responsive polish */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{overflow-x:hidden}
+s{white-space:nowrap;flex-shrink:0}
+h1,h2,h3{text-wrap:balance}
+.payline{text-wrap:balance}
+@media (max-width:640px){
+ .tk{font-size:11.5px !important;gap:2px 14px !important;padding:7px 12px !important;line-height:1.35}
+ h3{line-height:1.2 !important}
+ .gold-btn{padding-left:12px !important;padding-right:12px !important;font-size:15px !important;letter-spacing:0 !important;text-wrap:balance}
+}
+@media (max-width:360px){
+ h1{font-size:38px !important} h2{font-size:30px !important}
+ #method .pf-tab{font-size:12px}
+}
+@media (min-width:1500px){
+ h1{font-size:76px !important}
+}
+@media (min-width:1024px){
+ h3{line-height:1.25}
+}
+</style>
 </head>
 <body>
 <div style="font-family: Inter, system-ui, sans-serif; color: #2A2620; background: #F6EFE0; line-height: 1.55">
 
 <!-- 1. Ticker -->
-<div style="background: #1E0E05; color: #E9DDBF; font-size: 13px; padding: 9px 16px; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 26px; border-bottom: 1px solid rgba(201,161,74,0.25)">
+<div class="tk" style="background: #1E0E05; color: #E9DDBF; font-size: 13px; padding: 9px 16px; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 26px; border-bottom: 1px solid rgba(201,161,74,0.25)">
 <span>✦ Ram Navami 2027 · Thursday, 15 April</span>
 <span>✦ 7 illustrated Kandas</span>
 <span>✦ Maps · 3D scenes · Routes</span>
@@ -287,7 +311,7 @@ img{max-width:100%}
 <span style="font-size: 13px; color: #D2BDB4">Shown in your local currency at checkout</span>
 </div>
 <a class="gold-btn checkout-link" href="#offer" style="background: #E0B54F; color: #1E1A14; text-decoration: none; font-weight: 800; font-size: 17px; text-align: center; padding: 20px 24px; border-radius: 14px; box-shadow: 0 8px 44px rgba(201,161,74,0.65)">YES, I WANT RAMAYANA 3D™ →</a>
-<p style="margin: 0; text-align: center; font-size: 12px; color: #BFA59B">One-time payment · Instant access · Lifetime updates<br>Visa · Mastercard · PayPal · Apple Pay · Google Pay · UPI where available</p>
+<p class="payline" style="margin: 0; text-align: center; font-size: 12px; color: #BFA59B">One-time payment · Instant access · Lifetime updates<br>Visa · Mastercard · PayPal · Apple Pay · Google Pay · UPI where available</p>
 </div>
 <div style="background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.12); border-radius: 14px; padding: 20px 22px; font-size: 14px"><b style="color: #E0B54F">7-day guarantee.</b> Open it, explore, share it with your family. If it does not bring the Ramayana to life for you, write to us within 7 days and get every cent back, no questions asked.</div>
 </div>
