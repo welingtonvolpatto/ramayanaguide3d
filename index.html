@@ -77,7 +77,6 @@ h1,h2,h3{text-wrap:balance}
 <style>
 /* 7 portals */
 #portals{background:#2B1408;background-image:radial-gradient(ellipse at 50% 0,rgba(224,181,79,.12),transparent 60%);padding:76px 20px 84px;color:#F6EFE0;font-family:Inter,system-ui,sans-serif}
-#portals{overflow-anchor:none}
 #portals .pt-wrap{max-width:980px;margin:0 auto}
 #portals .pt-head{text-align:center;display:flex;flex-direction:column;gap:10px;margin-bottom:38px}
 #portals .pt-eyebrow{font-size:13px;font-weight:700;letter-spacing:.2em;color:#E0B54F}
@@ -136,7 +135,7 @@ h1,h2,h3{text-wrap:balance}
 </style>
 <style>
 /* bonus cards grow as they scroll into view */
-.bn,.ofi{transform-origin:50% 50%;will-change:transform,opacity}
+.bn,.ofi{transform-origin:50% 50%}
 @media (prefers-reduced-motion:reduce){.bn,.ofi{transform:none !important;opacity:1 !important}}
 </style>
 </head>
@@ -557,17 +556,7 @@ h1,h2,h3{text-wrap:balance}
 (function(){
   var list=document.getElementById('pt-list'); if(!list) return;
   var items=[].slice.call(list.querySelectorAll('.pt'));
-  /* keep a portal at the same place on screen while others above it open or close */
-  function keepAnchor(a){
-    var t0=performance.now(), pt=a.getBoundingClientRect().top, py=window.scrollY;
-    (function f(){
-      var top=a.getBoundingClientRect().top, y=window.scrollY;
-      var shift=top-(pt-(y-py));
-      if(Math.abs(shift)>0.5){window.scrollBy(0,shift);}
-      pt=a.getBoundingClientRect().top; py=window.scrollY;
-      if(performance.now()-t0<600) requestAnimationFrame(f);
-    })();
-  }
+
   var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
   function mark(){
     var open=list.querySelector('.pt.open'); if(!open){list.style.setProperty('--p','0px');return;}
@@ -585,7 +574,6 @@ h1,h2,h3{text-wrap:balance}
       manual=true; cur=items.indexOf(it);
       items.forEach(function(o){setOpen(o,false)});
       setOpen(it,!was);
-      keepAnchor(it);
       setTimeout(mark,470);
       mark();
     });
@@ -597,6 +585,7 @@ h1,h2,h3{text-wrap:balance}
   /* Scroll-driven: while the visitor scrolls, the portal under the reading line opens
      and the others close. A manual click pauses this until the section leaves the screen. */
   var manual=false, locked=false, ticking=false, cur=0;
+  var anchorOK=!!(window.CSS&&CSS.supports&&CSS.supports('overflow-anchor','auto'));
   function pick(){
     var vh=window.innerHeight, y=vh*(vh<700?0.45:0.42), found=-1;
     var f=items[0].getBoundingClientRect(), l=items[items.length-1].getBoundingClientRect();
@@ -606,12 +595,11 @@ h1,h2,h3{text-wrap:balance}
   }
   function auto(){
     ticking=false;
-    if(manual||locked||reduce) return;
+    if(manual||locked||reduce||!anchorOK) return;
     var i=pick(); if(i<0||i===cur) return;
     if(Math.abs(i-cur)<=3) i=cur+(i>cur?1:-1);
     cur=i; locked=true;
     items.forEach(function(o,k){setOpen(o,k===i)});
-    keepAnchor(items[i]);
     mark();
     setTimeout(function(){locked=false;mark();if(!manual)auto();},520);
   }
@@ -634,6 +622,7 @@ h1,h2,h3{text-wrap:balance}
     var vh=window.innerHeight;
     cards.forEach(function(c){
       var r=c.getBoundingClientRect();
+      if(r.top>vh*1.2||r.bottom<-vh*0.2) return;
       var t=(vh*0.96-r.top)/(vh*0.46); t=t<0?0:(t>1?1:t);
       var e=t*t*(3-2*t);
       c.style.transform='scale('+(0.82+0.18*e).toFixed(4)+')';
