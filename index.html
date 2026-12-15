@@ -145,6 +145,16 @@ h1,h2,h3{text-wrap:balance}
 @media (min-width:700px){.pv-card{flex:0 0 440px !important}}
 @media (min-width:1024px){.pv{max-width:1240px !important}.pv-card{flex:0 0 580px !important}.pv .snap{gap:28px !important}.pv-card figcaption{font-size:18px !important}}
 </style>
+<style>
+/* pulsing call-to-action buttons */
+@keyframes ctaPulse{
+ 0%,100%{transform:scale(1);box-shadow:0 0 0 0 rgba(242,193,78,.55)}
+ 50%{transform:scale(1.045);box-shadow:0 0 0 14px rgba(242,193,78,0)}
+}
+.gold-btn{animation:ctaPulse 1.8s ease-in-out infinite}
+.gold-btn:hover,.gold-btn:focus-visible{animation-play-state:paused}
+@media (prefers-reduced-motion:reduce){.gold-btn{animation:none}}
+</style>
 </head>
 <body>
 <div style="font-family: Inter, system-ui, sans-serif; color: #2A2620; background: #F6EFE0; line-height: 1.55">
