@@ -169,6 +169,15 @@ h1,h2,h3{text-wrap:balance}
 .hero-grid .h-chips span{background:none !important;border:0 !important;padding:0 !important;font-size:15px !important;letter-spacing:.06em !important;margin:0 auto}
 }
 @media (min-width:900px) and (max-width:1199px){.hero-grid .h-h1{font-size:54px !important}.hero-grid .h-cta{min-width:0}.hero-grid .h-chips span{font-size:13px !important;margin:0}}
+</style><style id="pv-marquee">
+.pv .snap.mq-on{display:block !important;overflow:hidden !important;scroll-snap-type:none !important;padding-bottom:16px;width:100vw;position:relative;left:50%;margin-left:-50vw;max-width:none}
+.pv .snap.mq-on .mq{display:flex;width:max-content;animation:pvmq var(--d,60s) linear infinite;will-change:transform}
+.pv .snap.mq-on .pv-card{margin-right:var(--g,20px) !important;scroll-snap-align:none !important}
+@keyframes pvmq{to{transform:translate3d(-50%,0,0)}}
+@media (hover:hover){.pv .snap.mq-on:hover .mq{animation-play-state:paused}}
+@media (min-width:1024px){.pv{--g:28px}}
+.pv{--g:20px}
+@media (prefers-reduced-motion:reduce){.pv .snap.mq-on .mq{animation:none}}
 </style></head>
 <body>
 <div style="font-family: Inter, system-ui, sans-serif; color: #2A2620; background: #F6EFE0; line-height: 1.55">
@@ -566,6 +575,7 @@ h1,h2,h3{text-wrap:balance}
 <script>
 (function(){
   document.querySelectorAll('.snap').forEach(function(sc){
+    if(sc.closest('.pv'))return;
     var items=sc.children, n=items.length; if(n<2)return;
     var nav=document.createElement('div');
     nav.style.cssText='display:flex;align-items:center;justify-content:center;gap:16px;margin-top:4px';
@@ -685,6 +695,22 @@ h1,h2,h3{text-wrap:balance}
   window.addEventListener('resize',on);
   window.addEventListener('load',on);
   upd();
+})();
+</script>
+<script>
+(function(){
+  var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches; if(rm)return;
+  document.querySelectorAll('.pv .snap').forEach(function(sc){
+    var cards=[].slice.call(sc.children); if(cards.length<2)return;
+    var sec=sc.closest('section'); if(sec) sec.style.overflowX='clip';
+    var track=document.createElement('div'); track.className='mq';
+    cards.forEach(function(c){track.appendChild(c);});
+    cards.forEach(function(c){var k=c.cloneNode(true);k.setAttribute('aria-hidden','true');var im=k.querySelector('img');if(im){im.loading='eager';im.alt='';}track.appendChild(k);});
+    sc.appendChild(track); sc.classList.add('mq-on');
+    var setSpeed=function(){var half=track.scrollWidth/2; var v=window.innerWidth>=1024?80:56; sc.style.setProperty('--d',Math.round(half/v)+'s');};
+    setSpeed(); window.addEventListener('resize',setSpeed);
+    window.addEventListener('load',setSpeed);
+  });
 })();
 </script>
 </body>
