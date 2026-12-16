@@ -185,6 +185,17 @@ h1,h2,h3{text-wrap:balance}
 @media (min-width:700px){.pv .snap.mq-on .pv-card{flex:0 0 320px !important}}
 @media (min-width:1024px){.pv .snap.mq-on .pv-card{flex:0 0 380px !important}.pv .snap.mq-on .pv-card figcaption{font-size:16px !important}}
 .pv{--g:16px}@media (min-width:1024px){.pv{--g:24px}}
+</style><style id="reveal">
+.rv-on .rv:not(.in){opacity:0;transform:translate3d(0,32px,0) scale(.97)}
+.rv-on .rv.rv-h:not(.in){transform:translate3d(0,24px,0)}
+.rv-on .rv.rv-l:not(.in){transform:translate3d(-40px,0,0)}
+.rv-on .rv.rv-r:not(.in){transform:translate3d(40px,0,0)}
+.rv-on .rv.rv-big:not(.in){transform:translate3d(0,0,0) scale(.94)}
+.rv-on .rv{transition:opacity .75s cubic-bezier(.16,1,.3,1),transform .75s cubic-bezier(.16,1,.3,1),filter .75s cubic-bezier(.16,1,.3,1)}
+.rv-on .rv.rv-h{transition-duration:.8s}
+.rv-on .rv:not(.in) img.rv-img{transform:scale(1.05)}
+.rv-on .rv img.rv-img{transition:transform .9s cubic-bezier(.16,1,.3,1)}
+@media (hover:hover) and (min-width:1024px){.rv-on .rv:not(.in){filter:blur(3px)}.rv-on .rv.rv-h:not(.in){filter:blur(2px)}}
 </style></head>
 <body>
 <div style="font-family: Inter, system-ui, sans-serif; color: #2A2620; background: #F6EFE0; line-height: 1.55">
@@ -718,6 +729,37 @@ h1,h2,h3{text-wrap:balance}
     setSpeed(); window.addEventListener('resize',setSpeed);
     window.addEventListener('load',setSpeed);
   });
+})();
+</script>
+<script>
+(function(){
+  if(!('IntersectionObserver' in window)||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches))return;
+  var secs=[].slice.call(document.querySelectorAll('section'));
+  var targets=[];
+  var skip='.snap,.pv,.bn,.pt-list,.pt-head,style,script,.mq';
+  function add(el,kind,idx){ if(!el||el.matches(skip)||el.closest('.snap,.pt-list,#method'))return; el.classList.add('rv'); if(kind)el.classList.add(kind); el._d=Math.min(idx*90,360); targets.push(el); var im=el.querySelector('img'); if(im&&!im.closest('.ofi')&&!im.classList.contains('ofi'))im.classList.add('rv-img'); }
+  secs.forEach(function(sec,si){
+    if(si===0||sec.id==='method'||sec.id==='portals')return;
+    var c=sec.firstElementChild; if(!c)return;
+    [].slice.call(c.children).forEach(function(k,i){
+      if(k.matches(skip))return;
+      var cs=getComputedStyle(k), kids=[].slice.call(k.children);
+      var isGrid=(cs.display==='grid'||(cs.display==='flex'&&cs.flexDirection==='row'))&&kids.length>=2&&!k.querySelector('h2');
+      if(isGrid){ kids.forEach(function(g,j){ add(g,'',j); }); }
+      else add(k,/^H[23]$/.test(k.tagName)?'rv-h':'',0);
+    });
+  });
+  if(!targets.length)return;
+  document.documentElement.classList.add('rv-on');
+  var done=function(el){ setTimeout(function(){el.classList.remove('rv','rv-h','rv-l','rv-r','rv-big');el.style.transitionDelay='';var im=el.querySelector('.rv-img');if(im)im.classList.remove('rv-img');},1300); };
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      var el=e.target;
+      if(e.isIntersecting){ el.style.transitionDelay=el._d+'ms'; requestAnimationFrame(function(){el.classList.add('in');}); io.unobserve(el); done(el); }
+      else if(e.boundingClientRect.top<0){ el.style.transition='none'; el.classList.add('in'); io.unobserve(el); done(el); }
+    });
+  },{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+  targets.forEach(function(el){io.observe(el);});
 })();
 </script>
 </body>
