@@ -178,6 +178,11 @@ h1,h2,h3{text-wrap:balance}
 @media (min-width:1024px){.pv{--g:28px}}
 .pv{--g:20px}
 @media (prefers-reduced-motion:reduce){.pv .snap.mq-on .mq{animation:none}}
+</style><style id="pv-size">
+.pv .snap.mq-on .pv-card{flex:0 0 min(250px,66vw) !important}
+@media (min-width:700px){.pv .snap.mq-on .pv-card{flex:0 0 320px !important}}
+@media (min-width:1024px){.pv .snap.mq-on .pv-card{flex:0 0 380px !important}.pv .snap.mq-on .pv-card figcaption{font-size:16px !important}}
+.pv{--g:16px}@media (min-width:1024px){.pv{--g:24px}}
 </style></head>
 <body>
 <div style="font-family: Inter, system-ui, sans-serif; color: #2A2620; background: #F6EFE0; line-height: 1.55">
