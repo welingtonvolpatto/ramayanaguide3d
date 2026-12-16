@@ -155,7 +155,20 @@ h1,h2,h3{text-wrap:balance}
 .gold-btn:hover,.gold-btn:focus-visible{animation-play-state:paused}
 @media (prefers-reduced-motion:reduce){.gold-btn{animation:none}}
 </style>
-</head>
+<style id="hero-split">
+@media (min-width:1024px){
+.hero-grid{max-width:1200px !important;display:grid !important;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);grid-template-areas:"eb img" "h1 img" "p img" "tag img" "cta img" "pay img" "chips chips";column-gap:72px;row-gap:24px;align-items:start !important;text-align:left !important;grid-template-rows:repeat(6,auto) auto}
+.hero-grid .h-eb{grid-area:eb;justify-self:start;border:0 !important;padding:0 !important;letter-spacing:.14em}
+.hero-grid .h-h1{grid-area:h1}
+.hero-grid .h-img{grid-area:img;align-self:center;max-width:none !important;width:100% !important}
+.hero-grid .h-p{grid-area:p;max-width:none !important}
+.hero-grid .h-tag{grid-area:tag}
+.hero-grid .h-cta{grid-area:cta;justify-self:start;width:auto !important;max-width:none !important;min-width:420px}
+.hero-grid .h-pay{grid-area:pay;align-items:flex-start}
+.hero-grid .h-chips{grid-area:chips;justify-content:space-between !important;gap:16px 24px !important;margin-top:24px;padding-top:32px;border-top:1px solid rgba(255,255,255,.12)}
+.hero-grid .h-chips span{background:none !important;border:0 !important;padding:0 !important;font-size:15px !important;letter-spacing:.06em !important;margin:0 auto}
+}
+</style></head>
 <body>
 <div style="font-family: Inter, system-ui, sans-serif; color: #2A2620; background: #F6EFE0; line-height: 1.55">
 
@@ -169,21 +182,21 @@ h1,h2,h3{text-wrap:balance}
 
 <!-- 2. Hero -->
 <section style="background: radial-gradient(circle at 50% 18%, rgba(201,161,74,0.18), rgba(0,0,0,0) 55%), linear-gradient(#2B1408 0%, #3A1C0B 100%); color: #FFFFFF; padding: 56px 20px 72px">
-<div style="max-width: 1008px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; gap: 24px; text-align: center">
-<span style="border: 1px solid rgba(201,161,74,0.55); color: #E0B54F; font-size: 12px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; padding: 7px 16px; border-radius: 999px">✦ Ramayana 3D™ — the visual Ramayana system</span>
-<h1 style="margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 700; font-size: 70px; line-height: 1.05; color: #FFFFFF">See the Ramayana<br><span style="color: #C9A14A"><i>Like Never Before.</i></span></h1>
-<img src="img/hero.webp?v=2" alt="Ramayana 3D: A Visual Atlas of the Sacred Journey, with its books, maps and 3D reconstructions" style="width: 100%; max-width: 640px; aspect-ratio: 1333 / 1180; object-fit: cover; border-radius: 18px; box-shadow: 0 24px 60px rgba(0,0,0,0.45)">
-<p style="margin: 0; max-width: 680px; font-size: 18px; color: #EBDAD3">From the royal city of Ayodhya to the legendary kingdom of Lanka, discover the sacred places, epic journeys, and timeless teachings of Lord Rama through stunning 3D maps and visual reconstructions.</p>
-<p style="margin: 0; font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 24px; color: #C9A14A">Not just the story. The places where it lives.</p>
-<div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 10px">
+<div class="hero-grid" style="max-width: 1008px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; gap: 24px; text-align: center">
+<span class="h-eb" style="border: 1px solid rgba(201,161,74,0.55); color: #E0B54F; font-size: 12px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; padding: 7px 16px; border-radius: 999px">✦ Ramayana 3D™ — the visual Ramayana system</span>
+<h1 class="h-h1" style="margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 700; font-size: 70px; line-height: 1.05; color: #FFFFFF">See the Ramayana<br><span style="color: #C9A14A"><i>Like Never Before.</i></span></h1>
+<img class="h-img" src="img/hero.webp?v=2" alt="Ramayana 3D: A Visual Atlas of the Sacred Journey, with its books, maps and 3D reconstructions" style="width: 100%; max-width: 640px; aspect-ratio: 1333 / 1180; object-fit: cover; border-radius: 18px; box-shadow: 0 24px 60px rgba(0,0,0,0.45)">
+<p class="h-p" style="margin: 0; max-width: 680px; font-size: 18px; color: #EBDAD3">From the royal city of Ayodhya to the legendary kingdom of Lanka, discover the sacred places, epic journeys, and timeless teachings of Lord Rama through stunning 3D maps and visual reconstructions.</p>
+<p class="h-tag" style="margin: 0; font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 24px; color: #C9A14A">Not just the story. The places where it lives.</p>
+<div class="h-chips" style="display: flex; flex-wrap: wrap; justify-content: center; gap: 10px">
 <span style="background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.14); padding: 7px 14px; border-radius: 999px; font-size: 12px; font-weight: 700; letter-spacing: 0.06em; color: #F1E9D6">7 KANDAS</span>
 <span style="background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.14); padding: 7px 14px; border-radius: 999px; font-size: 12px; font-weight: 700; letter-spacing: 0.06em; color: #F1E9D6">PLACES REBUILT IN 3D</span>
 <span style="background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.14); padding: 7px 14px; border-radius: 999px; font-size: 12px; font-weight: 700; letter-spacing: 0.06em; color: #F1E9D6">MAPS &amp; ROUTES</span>
 <span style="background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.14); padding: 7px 14px; border-radius: 999px; font-size: 12px; font-weight: 700; letter-spacing: 0.06em; color: #F1E9D6">CHARACTER GUIDE</span>
 <span style="background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.14); padding: 7px 14px; border-radius: 999px; font-size: 12px; font-weight: 700; letter-spacing: 0.06em; color: #F1E9D6">FREE BONUSES</span>
 </div>
-<a class="gold-btn" href="#offer" style="background: #E0B54F; color: #1E1A14; text-decoration: none; font-weight: 800; font-size: 17px; letter-spacing: 0.02em; padding: 20px 36px; border-radius: 14px; box-shadow: 0 8px 44px rgba(201,161,74,0.65); max-width: 520px; width: 100%; box-sizing: border-box">SHOW ME EVERYTHING INSIDE →</a>
-<div style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: #D2BDB4">
+<a class="gold-btn h-cta" href="#offer" style="background: #E0B54F; color: #1E1A14; text-decoration: none; font-weight: 800; font-size: 17px; letter-spacing: 0.02em; padding: 20px 36px; border-radius: 14px; box-shadow: 0 8px 44px rgba(201,161,74,0.65); max-width: 520px; width: 100%; box-sizing: border-box">SHOW ME EVERYTHING INSIDE →</a>
+<div class="h-pay" style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: #D2BDB4">
 <span>★ One-time payment · <b style="color: #FFFFFF">lifetime access</b></span>
 <span>7-day guarantee · Secure payment · Instant access</span>
 </div>
