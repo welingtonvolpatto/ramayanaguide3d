@@ -156,8 +156,8 @@ h1,h2,h3{text-wrap:balance}
 @media (prefers-reduced-motion:reduce){.gold-btn{animation:none}}
 </style>
 <style id="hero-split">
-@media (min-width:1024px){
-.hero-grid{max-width:1200px !important;display:grid !important;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);grid-template-areas:"eb img" "h1 img" "p img" "tag img" "cta img" "pay img" "chips chips";column-gap:72px;row-gap:24px;align-items:start !important;text-align:left !important;grid-template-rows:repeat(6,auto) auto}
+@media (min-width:900px){
+.hero-grid{max-width:1200px !important;display:grid !important;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);grid-template-areas:"eb img" "h1 img" "p img" "tag img" "cta img" "pay img" "chips chips";column-gap:clamp(32px,5vw,72px);row-gap:24px;align-items:start !important;text-align:left !important;grid-template-rows:repeat(6,auto) auto}
 .hero-grid .h-eb{grid-area:eb;justify-self:start;border:0 !important;padding:0 !important;letter-spacing:.14em}
 .hero-grid .h-h1{grid-area:h1}
 .hero-grid .h-img{grid-area:img;align-self:center;max-width:none !important;width:100% !important}
@@ -168,6 +168,7 @@ h1,h2,h3{text-wrap:balance}
 .hero-grid .h-chips{grid-area:chips;justify-content:space-between !important;gap:16px 24px !important;margin-top:24px;padding-top:32px;border-top:1px solid rgba(255,255,255,.12)}
 .hero-grid .h-chips span{background:none !important;border:0 !important;padding:0 !important;font-size:15px !important;letter-spacing:.06em !important;margin:0 auto}
 }
+@media (min-width:900px) and (max-width:1199px){.hero-grid .h-h1{font-size:54px !important}.hero-grid .h-cta{min-width:0}.hero-grid .h-chips span{font-size:13px !important;margin:0}}
 </style></head>
 <body>
 <div style="font-family: Inter, system-ui, sans-serif; color: #2A2620; background: #F6EFE0; line-height: 1.55">
